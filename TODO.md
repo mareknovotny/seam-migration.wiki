@@ -7,7 +7,7 @@
 * Services
   * Again, not sure what this is supposed to be about
 * @Install vs CDI annotations
-* @Create / @Destroy vs EE/CDI annoations
+* @Create / @Destroy (Lifecycle) vs EE/CDI annoations
 * @Startup vs EE6 Singleton and @Startup
 * Bootstrapping / initialization and life cycle callbacks
 * EL from Seam 2
