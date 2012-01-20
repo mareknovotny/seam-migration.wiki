@@ -1,5 +1,5 @@
-## Items from http://seamframework.org/Seam3/Seam2ToSeam3MigrationNotes to create here
-### Pages to create and document
+h2. Items from http://seamframework.org/Seam3/Seam2ToSeam3MigrationNotes to create here
+h3. Pages to create and document
 * Scopes and contexts
 * Components
   * Actually not sure what is meant by this, the actual Components class or something else?
@@ -20,4 +20,7 @@
 * Interceptors
 * Decorators
 
-## Other sections
+h3. Completed sections
+* Lifecycle Callbacks
+
+h2. Other sections
