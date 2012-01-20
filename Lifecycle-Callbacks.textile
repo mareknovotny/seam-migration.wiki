@@ -1,0 +1,5 @@
+**Annoations**
+
+|_.Function|_=.Seam 2|_=.CDI (Seam 3)|
+|After Bean Creation|@Create|@PostConstruct or @Inject|
+|On Bean Destroy|@Destroy|@PreDestroy|
