@@ -1,3 +1,4 @@
 In this wiki, we will focus on migration of Seam 2 to Java EE 6 and Seam 3 (using Seam 3 features where Java EE 6 is lacking). We will also showcase migrating the _Seam in Action_ Open18 application by Dan Allen in this repository. For information about topics that will be covered, or need to be covered, please see the "TODO document":wiki/TODO.
 
 * "Lifecycle Callbacks":wiki/Lifecycle-Callbacks
+* "Scopes and Contexts":wiki/Scopes-Contexts
