@@ -1,4 +1,5 @@
 h2. Initialization and lifecycle callbacks
+
 Seam 2 supports standard @@PostConstruct@ and @@PreDestroy@ annotations for designating post-initialization and pre-destruction callbacks. Besides, Seam-specific alternatives (@@Create@ and @@Destroy@) with identical semantics are supported.
 
 CDI only supports the standard annotations. If using the Seam-specific ones in a legacy application, the easiest solution is to replace them with the standard ones.
