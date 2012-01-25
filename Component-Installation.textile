@@ -1,0 +1,35 @@
+h2. @Install - Conditional installation
+
+Seam 2 offers the @@Install@ annotation for controlling whether a given bean should be installed or not. The following concepts are supported and can be configured using the annotation:
+
+* explicit prevention from installation
+* installation dependencies
+* bean selection based component ordering (precedence)
+
+The CDI specification itself does not define a single replacement for all the functionality represented by the @Install annotation. Instead, the concepts are implemented separately.
+
+<table border="0" cellspacing="0" cellpadding="5" style="width: auto;">
+  <tbody>
+    <tr class="regularHeader alignLeft">
+      <th>Concept</th>
+      <th>Seam 2</th>
+      <th>CDI / Seam 3</th>
+    </tr>
+    <tr>
+      <td>explicit prevention from installation</td>
+      <td><pre class="wikiPreformatted">@Install(false)</pre></td>
+      <td><pre class="wikiPreformatted">@Veto</pre> or <pre class="wikiPreformatted">@Alternative</pre></td>
+    </tr>
+    <tr>
+      <td>installation dependencies</td>
+      <td><pre class="wikiPreformatted">@Install(dependencies = "foo")</pre></td>
+      <td><pre class="wikiPreformatted">@Requires("javax.persistence.EntityManager")</pre> Note that class-level dependencies are supported only</td>
+    </tr>
+    <tr>
+      <td>bean selection based component ordering (precedence)</td>
+      <td><pre class="wikiPreformatted">@Install(precedence = MOCK)</pre></td>
+      <td><pre class="wikiPreformatted">@Alternative</pre> or Alternative <a href="http://docs.jboss.org/cdi/spec/1.0/html/concepts.html#stereotypes" target="" class="regularLink">stereotype</a> or <pre class="wikiPreformatted">@Specializes</pre></td>
+    </tr>
+  </tbody>
+</table>
+

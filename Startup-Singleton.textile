@@ -1,0 +1,9 @@
+h2. @Startup
+
+Seam 2 provides the @@Startup@ annotation that can be applied to an application or session scoped component. A @Startup@-annotated component is instantiated immediately after the context is started up, instead of instantiating the component lazily when first needed by a client.
+
+There are two possible alternatives in Java EE 6:
+
+* EJB "Singleton":http://download.oracle.com/javaee/6/tutorial/doc/gipjg.html#gipim beans - which can be marked to be instantiated eagerly at application startup using the "@Startup":http://download.oracle.com/javaee/6/api/javax/ejb/Startup.html annotation. Combined with the fact that these components can benefit from declarative transaction management, these components are good candidates for performing database imports, etc.
+* Observing "Solder's events":http://docs.jboss.org/seam/3/solder/snapshot/reference/en-US/html/servlet-events.html which notify the component when the application starts or when the request or session context is activated due to a servlet request.
+

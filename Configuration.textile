@@ -1,0 +1,27 @@
+h2. XML Configuration
+
+Seam 2 provides an "XML configuration layer":http://docs.jboss.org/seam/2.2.2.Final/reference/en-US/html/xml.html#xml.descriptor that allows:
+
+* selected types of meta-data to be overridden for an existing bean (scope, precedence, ...)
+* registration of new beans
+* initial values of a bean to be specified
+
+This is done either in the global @components.xml@ file or in fine-grained configuration files.
+
+In Seam 3, Solder provides an "XML configuration extension":http://docs.jboss.org/seam/3/solder/snapshot/reference/en-US/html/part4.html. Compared to Seam 2, this extension supports a superset of features:
+
+* adding / removing of beans
+* modification of metadata of existing beans - any metadata information that can be expressed using annotations can be expressed using XML as well (e.g. injection point, producer method or observer method metadata )
+* initial values of a bean including "inline bean declarations":http://docs.jboss.org/seam/3/solder/snapshot/reference/en-US/html/xml-provider.html#d0e2477
+
+The configuration can either be specified directly in the @beans.xml@ file or in a file called @seam-beans.xml@.
+
+h2. Other ways of configuration
+Seam 2 configuration can be overridden using "property settings":http://docs.jboss.org/seam/2.2.2.Final/reference/en-US/html/xml.html#d0e4427. These settings can be read from system properties, servlet context parameters and the seam.properties file.
+
+Seam 3 currently does not provide this level of integration between the XML layer and property-like configuration facilities. Nevertheless, access to the all source of configuration mentioned above is provided at some level:
+
+* property files can be loaded using "resource loader":http://docs.jboss.org/seam/3/solder/snapshot/reference/en-US/html_single/#solder-resourceloading
+* "system properties":https://github.com/seam/solder/blob/develop/impl/src/main/java/org/jboss/solder/system/SystemProperties.java
+* "servlet context parameters":https://github.com/seam/solder/blob/develop/impl/src/main/java/org/jboss/solder/system/SystemProperties.java
+

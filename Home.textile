@@ -2,3 +2,10 @@ In this wiki, we will focus on migration of Seam 2 to Java EE 6 and Seam 3 (usin
 
 * "Lifecycle Callbacks":wiki/Lifecycle-Callbacks
 * "Scopes and Contexts":wiki/Scopes-Contexts
+* "Component Installation":wiki/Component-Installation
+* "Entities":wiki/Entities
+* "@@Startup@ vs Java EE 6 Singleton and @@Startup@":wiki/Startup-Singleton
+* "Special Injections":wiki/Special-Injections
+* "Configuration":wiki/Configuration
+* "Events":wiki/Events
+* "Interceptors":wiki/Interceptors

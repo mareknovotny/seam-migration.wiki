@@ -7,24 +7,24 @@ h3. Pages to create and document
 * Differences in memory model
 * Services
 ** Again, not sure what this is supposed to be about
-* @Install vs CDI annotations
-* @@Create@ / @@Destroy@ (Lifecycle) vs EE/CDI annotations
-* @@Startup@ vs EE6 Singleton and @@Startup@
-* Bootstrapping / initialization and life cycle callbacks
 * EL from Seam 2
 ** We really don't have anything in EE6
 * Navigation
 * JSF UI Components
-* @@RequestParameter@, @@Logger@, @@Datamodel@
-* Configuration
-* Events
-* Interceptors
 * Decorators
 
 h3. Completed sections
 
 * Lifecycle Callbacks
 * Scopes and contexts
+* @Install vs CDI annotations
+* @@Create@ / @@Destroy@ (Lifecycle) vs EE/CDI annotations
+* @@Startup@ vs EE6 Singleton and @@Startup@
+* Bootstrapping / initialization and life cycle callbacks
+* @@RequestParameter@, @@Logger@, @@Datamodel@
+* Configuration
+* Events
+* Interceptors
 
 h2. Other sections
 

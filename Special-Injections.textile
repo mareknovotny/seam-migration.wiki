@@ -1,0 +1,66 @@
+h2. Special injection
+
+Besides injecting a component using the @@In@ annotation, Seam 2 provides access to special injectable objects. These are listed below
+
+h3. @RequestParameter
+
+The @@RequestParameter@ annotation triggers injection of an HTTP request parameter. The parameter name can be set explicitly as a value of the annotation or can be implied from the name of an injection point.
+
+<pre><code>
+@RequestParameter
+private Long id;</pre></code>
+
+In Seam 3, the same functionality is provided by Solder's @@RequestParam@.
+
+<pre><code>
+@Inject @RequestParam
+private Long id;</pre></code>
+
+Besides request parameters, Solder also supports "injection of header parameters":http://docs.jboss.org/seam/3/solder/snapshot/reference/en-US/html_single/#injectablerefs.header_param of an  HTTP request.
+
+Note that injection of multi-valued parameters into collections or arrays is not currently supported in Solder (See "SOLDER-295":https://issues.jboss.org/browse/SOLDER-295)
+
+h3. @Logger
+Seam 2 provides a "built-in logger implementation":http://docs.jboss.org/seam/2.2.2.Final/reference/en-US/html/concepts.html#d0e4254. It is a thin wrapper that delegates to an available logging framework (log4j or JDK logging). Besides, it provides extra features such as EL expression evaluation.
+
+In Seam 3, Solder provides a built-in logger which uses "JBoss Logging":https://docs.jboss.org/author/display/JBLOGGING/Home internally. Similarly to Seam 2, a logger instance can be injected easily.
+
+<table class="datatable topLeftBottomBorder rightBorder" border="0" cellspacing="0" cellpadding="5" style="width: auto;">
+  <tbody>
+    <tr class="regularHeader alignLeft">
+      <th> </th>
+      <th>Seam 2</th>
+      <th>Seam 3</th>
+    </tr>
+    <tr>
+      <td>Obtaining a logger instance</td>
+      <td><pre class="wikiPreformatted">@Logger(“foo.bar”)
+      private Log log;</pre></td>
+      <td><pre class="wikiPreformatted">@Inject @Category(“foo.bar”)
+      private Logger log;</pre> or use factory method for static fields
+      <pre class="wikiPreformatted">private static Logger log = Logger.getLogger(Bean.class);</pre></td>
+    </tr>
+    <tr>
+      <td>Logging a message</td>
+      <td><pre class="wikiPreformatted">log.debug("Creating new order for user: #0", user.username());</pre></td>
+      <td><pre class="wikiPreformatted">log.debugv("Creating new order for user: {0}", user.username());</pre></td>
+    </tr>
+  </tbody>
+</table>
+
+Note that:
+
+* the old format of parameter placeholders (e.g. \#0) is no longer supported. You can use either "MessageFormat":http://download.oracle.com/javase/6/docs/api/java/text/MessageFormat.html or "Formatter":http://download.oracle.com/javase/1.5.0/docs/api/java/util/Formatter.html syntax instead.
+* EL evaluation is not supported. The "Expressions":https://github.com/seam/solder/blob/develop/impl/src/main/java/org/jboss/solder/el/Expressions.java utility bean can be used for evaluating EL expressions programmatically.
+* CDI does not support static injection. As a result, a logger reference should either be injected into a non-static or a static field should be initialized using logger factory
+
+Besides the traditional approach to logging, Solder provides support for "typed loggers":http://docs.jboss.org/seam/3/solder/snapshot/reference/en-US/html_single/#typed-loggers
+
+h3. @DataModel\* - (@DataModel, @DataModelSelection, @DataModelSelectionIndex)
+
+In the old JSF 1.x days, due to limitations of the Expression Language, it was common to use data collections wrapped within "DataModel":http://download.oracle.com/javaee/6/api/javax/faces/model/DataModel.html objects from a JSF data table. This allowed the backing bean to "obtain the selected row of the data table on postback":http://ocpsoft.com/java/jsf-java/jsfs-hdatatable-vs-uirepeat-how-to-get-the-selected-row/.
+
+Seam 2 makes this task easier by wrapping data collections within appropriate @DataModel@ subclass automatically. In addition, once a data model row is selected, the selected item (or selected row number) can be "injected by Seam":http://docs.jboss.org/seam/2.2.2.Final/reference/en-US/html/annotations.html#d0e26513.
+
+In Java EE 6, the Expression Language Specification evolved and allows "parameters to be passed to EL method expressions":http://www.mkyong.com/jsf2/how-to-pass-parameters-in-method-expression-jsf-2-0/. This approach should be used as a replacement for the @@DataModel*@ functionality. Seam 3 does not provide a substitute for the @@DataModel*@ functionality.
+
