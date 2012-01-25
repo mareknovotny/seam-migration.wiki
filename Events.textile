@@ -6,7 +6,7 @@ In Seam 2, the type of an event is represented by a string value. Observer metho
 
 Unlike Seam 2, the process of observer method resolution is type-safe in CDI. A CDI event is represented by a payload (any Java object) and a set of qualifiers. The Java types of the event payload together with qualifiers to determine which observer methods are notified of the event (See "observer resolution rules":http://docs.jboss.org/cdi/spec/1.0/html/events.html#d0e6686).
 
-<table class="datatable topLeftBottomBorder rightBorder" border="0" cellspacing="0" cellpadding="5" style="width: auto;">
+<table class="datatable topLeftBottomBorder rightBorder" border="0" cellspacing="0" cellpadding="5">
   <tbody>
     <tr class="regularHeader alignLeft">
       <th></th>
@@ -15,18 +15,18 @@ Unlike Seam 2, the process of observer method resolution is type-safe in CDI. A 
     </tr>
     <tr>
       <td><strong>Raising event</strong></td>
-      <td><pre class="wikiPreformatted">Events.instance().raiseEvent(“foo”);</pre></td>
-      <td><pre class="wikiPreformatted">@Inject 
+      <td><pre class="wikiPreformatted"><code>Events.instance().raiseEvent(“foo”);</code></pre></td>
+      <td><pre class="wikiPreformatted"><code>@Inject 
 private Event&lt;Foo&gt; event;
 
 // in code
-event.fire(new Foo());</pre></td>
+event.fire(new Foo());</code></pre></td>
     </tr>
     <tr>
       <td><strong>Observing an event</strong></td>
-      <td><pre class="wikiPreformatted">@Observer("foo")
-public void observe() { }</pre></td>
-      <td><pre class="wikiPreformatted">public void observe(@Observes Foo foo) { }</pre></td>
+      <td><pre class="wikiPreformatted"><code>@Observer("foo")
+public void observe() { }</code></pre></td>
+      <td><pre class="wikiPreformatted"><code>public void observe(@Observes Foo foo) {}</code></pre></td>
     </tr>
   </tbody>
 </table>
@@ -35,56 +35,58 @@ The CDI specification itself supports both synchronous delivery of events as wel
 
 Asynchronous and timed delivery of events is not covered by the CDI specification. These types of event delivery can be implemented either using facilities provided by other parts of the Java EE platform (EJB) or by portable extensions.
 
-<table class="datatable topLeftBottomBorder rightBorder" border="0" cellspacing="0" cellpadding="5" style="width: auto;">
+<table cellpadding="0" cellspacing="0">
 <tbody>
-<tr class="regularHeader alignLeft">
+<tr>
 <th>Delivery mode</th>
-<th>Seam 2 - Raising events (observing is always same as above)</th>
-<th>CDI - Observing events (raising is always same as above)</th>
+<th>Seam 2 - Raising events (observing is 
+always same as above)</th>
+<th>CDI - Observing events (raising is 
+always same as above)</th>
 </tr>
 <tr>
 <td><strong>Synchronous</strong></td>
-<td><pre class="wikiPreformatted">Events.instance()
-   .raiseEvent(“foo”);</pre>
+<td><pre><code>Events.instance().raiseEvent(“foo”);</code></pre>
 </td>
-<td><pre class="wikiPreformatted">public void observe(@Observes Foo foo) { }</pre></td>
+<td><pre><code>public void observe(@Observes Foo foo) {}</code></pre></td>
 </tr>
 <tr>
 <td><strong>Transaction success phase</strong></td>
-<td><pre class="wikiPreformatted">Events.instance()
-   .raiseTransactionSuccessEvent(“foo”);</pre>
+<td><pre><code>Events.instance()
+   .raiseTransactionSuccessEvent(“foo”);</code></pre>
 </td>
-<td><pre class="wikiPreformatted">public void observe(@Observes(during = TransactionPhase.AFTER_SUCCESS) Foo foo) { }</pre></td>
+<td><pre><code>public void observe(
+  @Observes(during = TransactionPhase.AFTER_SUCCESS) 
+  Foo foo) { }</code></pre></td>
 </tr>
 <tr>
 <td><strong>Transaction completion phase</strong></td>
-<td><pre class="wikiPreformatted">Events.instance()
-   .raiseTransactionCompletionEvent(“foo”);</pre>
+<td><pre><code>Events.instance()
+  .raiseTransactionCompletionEvent(“foo”);</code></pre>
 </td>
-<td><pre class="wikiPreformatted">public void observe(@Observes(during = TransactionPhase.AFTER_COMPLETION) Foo foo) { }
-</pre>
+<td><pre><code>public void observe(
+  @Observes(during = TransactionPhase.AFTER_COMPLETION) 
+  Foo foo) { }</code></pre>
 </td>
 </tr>
 <tr>
 <td><strong>Asynchronous</strong></td>
-<td><pre class="wikiPreformatted">Events.instance()
-   .raiseTransactionCompletionEvent(“foo”);</pre>
+<td><pre><code>Events.instance()
+  .raiseTransactionCompletionEvent(“foo”);</code></pre>
 </td>
-<td> No direct alternative. Can be implemented using EJB @Asynchronous methods.
-<pre class="wikiPreformatted">@Stateless
+<td>No direct alternative. Can be implemented using EJB 
+<code>@Asynchronous</code> methods.
+<pre><code>@Stateless
 public clazz FooObserver {
-
-   @Asynchronous
-   public void observe(@Observes Foo foo)
-   {
-   }
-}</pre>
+  @Asynchronous
+  public void observe(@Observes Foo foo) { }
+}</code></pre>
 </td>
 </tr>
 <tr>
 <td><strong>Timed</strong></td>
-<td><pre class="wikiPreformatted">Events.instance()
-   .raiseTimedEvent(“foo”, new Schedule(1000l));</pre>
+<td><pre><code>Events.instance()
+  .raiseTimedEvent(“foo”, new Schedule(1000l));</code></pre>
 </td>
 <td> No direct alternative. Can be implemented using EJB <tt>TimerService</tt>.</td>
 </tr>
