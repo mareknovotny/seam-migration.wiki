@@ -21,6 +21,7 @@ Besides request parameters, Solder also supports "injection of header parameters
 Note that injection of multi-valued parameters into collections or arrays is not currently supported in Solder (See "SOLDER-295":https://issues.jboss.org/browse/SOLDER-295)
 
 h3. @Logger
+
 Seam 2 provides a "built-in logger implementation":http://docs.jboss.org/seam/2.2.2.Final/reference/en-US/html/concepts.html#d0e4254. It is a thin wrapper that delegates to an available logging framework (log4j or JDK logging). Besides, it provides extra features such as EL expression evaluation.
 
 In Seam 3, Solder provides a built-in logger which uses "JBoss Logging":https://docs.jboss.org/author/display/JBLOGGING/Home internally. Similarly to Seam 2, a logger instance can be injected easily.
@@ -42,8 +43,10 @@ In Seam 3, Solder provides a built-in logger which uses "JBoss Logging":https://
     </tr>
     <tr>
       <td>Logging a message</td>
-      <td><pre class="wikiPreformatted">log.debug("Creating new order for user: #0", user.username());</pre></td>
-      <td><pre class="wikiPreformatted">log.debugv("Creating new order for user: {0}", user.username());</pre></td>
+      <td><pre class="wikiPreformatted">log.debug("Creating new order for 
+user: #0", user.username());</pre></td>
+      <td><pre class="wikiPreformatted">log.debugv("Creating new order for 
+user: {0}", user.username());</pre></td>
     </tr>
   </tbody>
 </table>
@@ -56,7 +59,7 @@ Note that:
 
 Besides the traditional approach to logging, Solder provides support for "typed loggers":http://docs.jboss.org/seam/3/solder/snapshot/reference/en-US/html_single/#typed-loggers
 
-h3. @DataModel\* - (@DataModel, @DataModelSelection, @DataModelSelectionIndex)
+h3. @@DataModel@ - (@@DataModel@, @@DataModelSelection@, @@DataModelSelectionIndex@)
 
 In the old JSF 1.x days, due to limitations of the Expression Language, it was common to use data collections wrapped within "DataModel":http://download.oracle.com/javaee/6/api/javax/faces/model/DataModel.html objects from a JSF data table. This allowed the backing bean to "obtain the selected row of the data table on postback":http://ocpsoft.com/java/jsf-java/jsfs-hdatatable-vs-uirepeat-how-to-get-the-selected-row/.
 
