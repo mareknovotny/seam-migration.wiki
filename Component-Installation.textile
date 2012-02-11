@@ -18,17 +18,17 @@ The CDI specification itself does not define a single replacement for all the fu
     <tr>
       <td>explicit prevention from installation</td>
       <td><pre class="wikiPreformatted">@Install(false)</pre></td>
-      <td><pre class="wikiPreformatted">@Veto</pre> or <pre class="wikiPreformatted">@Alternative</pre></td>
+      <td>No annotation, however, an extension can observe the @ProcessAnnotatedType@ event and call the @veto()@ method.</td>
     </tr>
     <tr>
       <td>installation dependencies</td>
       <td><pre class="wikiPreformatted">@Install(dependencies = "foo")</pre></td>
-      <td><pre class="wikiPreformatted">@Requires("javax.persistence.EntityManager")</pre> Note that class-level dependencies are supported only</td>
+      <td>No match</td>
     </tr>
     <tr>
       <td>bean selection based component ordering (precedence)</td>
       <td><pre class="wikiPreformatted">@Install(precedence = MOCK)</pre></td>
-      <td><pre class="wikiPreformatted">@Alternative</pre> or Alternative <a href="http://docs.jboss.org/cdi/spec/1.0/html/concepts.html#stereotypes" target="" class="regularLink">stereotype</a> or <pre class="wikiPreformatted">@Specializes</pre></td>
+      <td><pre class="wikiPreformatted">@@Alternative@</pre> or <pre class="wikiPreformatted">@Specializes</pre></td>
     </tr>
   </tbody>
 </table>
