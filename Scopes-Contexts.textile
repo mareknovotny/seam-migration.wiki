@@ -22,8 +22,7 @@ Corresponding scopes:
 |Session|Session|
 |Stateless|No direct corresponding scope. The stateless scope is using primarily for Stateless Session Beans (EJB) in Seam 2. A Stateless session bean can be bound to the @@Dependent@ context in a CDI application.|
 |No direct match|Dependent - new instance for each injection point.|
-|Page|No direct match. Seam 3: "View":http://docs.jboss.org/seam/3/faces/latest/reference/en-US/html/scopes.html#viewscoped CODI: "View Access":https://cwiki.apache.org/EXTCDI/jsf-usage.html#JSFUsage-ViewAccessScope |
+|Page|No direct match.|
 |Conversation|No direct corresponding scope. For long conversations, the corresponding scope is Conversation. For temporary conversations, the closest corresponding scope is Flash (but not the same). But there is no scope which would be automatically converted when stopping/starting a long-running conversation.|
 |No direct match|Conversation - covers only long-running conversations, where the boundaries are explicitly set by the programmer.|
-|No direct match|Seam 3 / CODI: Flash|
 
