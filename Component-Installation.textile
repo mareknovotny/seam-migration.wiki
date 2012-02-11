@@ -13,7 +13,7 @@ The CDI specification itself does not define a single replacement for all the fu
     <tr class="regularHeader alignLeft">
       <th>Concept</th>
       <th>Seam 2</th>
-      <th>CDI / Seam 3</th>
+      <th>CDI</th>
     </tr>
     <tr>
       <td>explicit prevention from installation</td>
