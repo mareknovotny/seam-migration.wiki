@@ -9,3 +9,5 @@ In this wiki, we will focus on migration of Seam 2 to Java EE 6 and Seam 3 (usin
 * "Configuration":wiki/Configuration
 * "Events":wiki/Events
 * "Interceptors":wiki/Interceptors
+
+* "Seam 3 to DeltaSpike":wiki/migrating-to-deltaspike
