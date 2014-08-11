@@ -1,0 +1,52 @@
+[[special-injection]]
+Special injection
+~~~~~~~~~~~~~~~~~
+
+Besides injecting a component using the `@In` annotation, Seam 2
+provides access to special injectable objects. These are listed below
+
+[[requestparameterthe-requestparameter-annotation-triggers-injection-of-an-http-request-parameter.-the-parameter-name-can-be-set-explicitly-as-a-value-of-the-annotation-or-can-be-implied-from-the-name-of-an-injection-point.]]
+`RequestParameter
+
+The ``RequestParameter` annotation triggers injection of an HTTP request
+parameter. The parameter name can be set explicitly as a value of the
+annotation or can be implied from the name of an injection point.
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+-----------------
+@RequestParameter
+private Long id;
+-----------------
+
+Java EE 6 doesn’t have an annotation for this, however, the JSF 2 spec
+now has `<f:viewParam />` which can be used instead.
+
+[[loggerseam-2-provides-a-built-in-logger-implementationhttpdocs.jboss.orgseam2.2.2.finalreferenceen-ushtmlconcepts.htmld0e4254.-it-is-a-thin-wrapper-that-delegates-to-an-available-logging-framework-log4j-or-jdk-logging.-besides-it-provides-extra-features-such-as-el-expression-evaluation.java-ee-6-does-not-have-anything-the-correlates.h3.-datamodel---datamodel-datamodelselection-datamodelselectionindex]]
+`Logger
+
+Seam 2 provides a "built-in logger implementation":http://docs.jboss.org/seam/2.2.2.Final/reference/en-US/html/concepts.html#d0e4254. It is a thin wrapper that delegates to an available logging framework (log4j or JDK logging). Besides, it provides extra features such as EL expression evaluation.
+
+Java EE 6 does not have anything the correlates.
+
+h3. ``DataModel` - (`@DataModel`, `@DataModelSelection`,
+`@DataModelSelectionIndex`)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+In the old JSF 1.x days, due to limitations of the Expression Language,
+it was common to use data collections wrapped within
+http://download.oracle.com/javaee/6/api/javax/faces/model/DataModel.html[DataModel]
+objects from a JSF data table. This allowed the backing bean to
+http://ocpsoft.com/java/jsf-java/jsfs-hdatatable-vs-uirepeat-how-to-get-the-selected-row/[obtain
+the selected row of the data table on postback].
+
+Seam 2 makes this task easier by wrapping data collections within
+appropriate `DataModel` subclass automatically. In addition, once a data
+model row is selected, the selected item (or selected row number) can be
+http://docs.jboss.org/seam/2.2.2.Final/reference/en-US/html/annotations.html#d0e26513[injected
+by Seam].
+
+In Java EE 6, the Expression Language Specification evolved and allows
+http://www.mkyong.com/jsf2/how-to-pass-parameters-in-method-expression-jsf-2-0/[parameters
+to be passed to EL method expressions]. This approach should be used as
+a replacement for the `@DataModel*` functionality. Java EE 6 does not
+provide a substitute for the `@DataModel*` functionality.

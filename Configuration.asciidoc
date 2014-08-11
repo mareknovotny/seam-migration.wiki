@@ -1,0 +1,28 @@
+[[xml-configuration]]
+XML Configuration
+~~~~~~~~~~~~~~~~~
+
+Seam 2 provides an
+http://docs.jboss.org/seam/2.2.2.Final/reference/en-US/html/xml.html#xml.descriptor[XML
+configuration layer] that allows:
+
+* selected types of meta-data to be overridden for an existing bean
+(scope, precedence, …)
+* registration of new beans
+* initial values of a bean to be specified
+
+This is done either in the global `components.xml` file or in
+fine-grained configuration files.
+
+Java EE 6 does not have anything similar.
+
+[[other-ways-of-configuration]]
+Other ways of configuration
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Seam 2 configuration can be overridden using
+http://docs.jboss.org/seam/2.2.2.Final/reference/en-US/html/xml.html#d0e4427[property
+settings]. These settings can be read from system properties, servlet
+context parameters and the seam.properties file.
+
+Java EE 6 does not have anything similar.

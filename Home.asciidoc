@@ -1,0 +1,17 @@
+In this wiki, we will focus on migration of Seam 2 to Java EE 6 and Seam
+3 (using Seam 3 features where Java EE 6 is lacking). We will also
+showcase migrating the _Seam in Action_ Open18 application by Dan Allen
+in this repository. For information about topics that will be covered,
+or need to be covered, please see the link:wiki/TODO[TODO document].
+
+* link:wiki/Lifecycle-Callbacks[Lifecycle Callbacks]
+* link:wiki/Scopes-Contexts[Scopes and Contexts]
+* link:wiki/Component-Installation[Component Installation]
+* link:wiki/Entities[Entities]
+* link:wiki/Startup-Singleton[`@Startup` vs Java EE 6 Singleton and
+`@Startup`]
+* link:wiki/Special-Injections[Special Injections]
+* link:wiki/Configuration[Configuration]
+* link:wiki/Events[Events]
+* link:wiki/Interceptors[Interceptors]
+

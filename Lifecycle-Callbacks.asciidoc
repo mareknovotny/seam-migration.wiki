@@ -1,0 +1,22 @@
+[[initialization-and-lifecycle-callbacks]]
+Initialization and lifecycle callbacks
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Seam 2 supports standard `@PostConstruct` and `@PreDestroy` annotations
+for designating post-initialization and pre-destruction callbacks.
+Besides, Seam-specific alternatives (`@Create` and `@Destroy`) with
+identical semantics are supported.
+
+CDI only supports the standard annotations. If using the Seam-specific
+ones in a legacy application, the easiest solution is to replace them
+with the standard ones.
+
+Besides, CDI provides richer initialization facilities such as
+
+* dependency injection using the bean constructor (which allow for using
+dependency injection in immutable objects)
+* dependency injection using initializers methods
+
+See the
+http://docs.jboss.org/cdi/spec/1.0/html/injectionelresolution.html#instantiation[CDI
+specification] for more details.
