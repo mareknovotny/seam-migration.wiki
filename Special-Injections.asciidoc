@@ -1,17 +1,16 @@
 [[special-injection]]
-Special injection
-~~~~~~~~~~~~~~~~~
+== Special injection
 
 Besides injecting a component using the `@In` annotation, Seam 2
 provides access to special injectable objects. These are listed below
 
 [[requestparameterthe-requestparameter-annotation-triggers-injection-of-an-http-request-parameter.-the-parameter-name-can-be-set-explicitly-as-a-value-of-the-annotation-or-can-be-implied-from-the-name-of-an-injection-point.]]
-`RequestParameter
+
+=== @RequestParameter
 
 The ``RequestParameter` annotation triggers injection of an HTTP request
 parameter. The parameter name can be set explicitly as a value of the
 annotation or can be implied from the name of an injection point.
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 -----------------
 @RequestParameter
@@ -22,15 +21,14 @@ Java EE 6 doesn’t have an annotation for this, however, the JSF 2 spec
 now has `<f:viewParam />` which can be used instead.
 
 [[loggerseam-2-provides-a-built-in-logger-implementationhttpdocs.jboss.orgseam2.2.2.finalreferenceen-ushtmlconcepts.htmld0e4254.-it-is-a-thin-wrapper-that-delegates-to-an-available-logging-framework-log4j-or-jdk-logging.-besides-it-provides-extra-features-such-as-el-expression-evaluation.java-ee-6-does-not-have-anything-the-correlates.h3.-datamodel---datamodel-datamodelselection-datamodelselectionindex]]
-`Logger
+
+=== @Logger
 
 Seam 2 provides a http://docs.jboss.org/seam/2.2.2.Final/reference/en-US/html/concepts.html#d0e4254[built-in logger implementation]. It is a thin wrapper that delegates to an available logging framework (log4j or JDK logging). Besides, it provides extra features such as EL expression evaluation.
 
 Java EE 6 does not have anything the correlates.
 
-``DataModel` - (`@DataModel`, `@DataModelSelection`,
-`@DataModelSelectionIndex`)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+=== @DataModel - (`@DataModel`, `@DataModelSelection`,`@DataModelSelectionIndex`)
 
 In the old JSF 1.x days, due to limitations of the Expression Language,
 it was common to use data collections wrapped within
