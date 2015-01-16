@@ -1,10 +1,10 @@
 [[install---conditional-installationseam-2-offers-the-install-annotation-for-controlling-whether-a-given-bean-should-be-installed-or-not.-the-following-concepts-are-supported-and-can-be-configured-using-the-annotation]]
 Install - Conditional installation
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Seam 2 offers the `Install` annotation for controlling whether a given
+Seam 2 offers the `@Install` annotation for controlling whether a given
 bean should be installed or not. The following concepts are supported
 and can be configured using the annotation:
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 * explicit prevention from installation
 * installation dependencies
@@ -12,44 +12,13 @@ and can be configured using the annotation:
 
 The CDI specification itself does not define a single replacement for
 all the functionality represented by the
-Install annotation. Instead, the concepts are implemented separately.
+`@Install` annotation. Instead, the concepts are implemented separately.
 
-<table border="0" cellspacing="0" cellpadding="5" style="width: auto;">
-  <tbody>
-    <tr class="regularHeader alignLeft">
-      <th>Concept</th>
-      <th>Seam 2</th>
-      <th>CDI</th>
-    </tr>
-    <tr>
-      <td>explicit prevention from installation</td>
-      <td><pre class="wikiPreformatted">`Install(false)
+|===
+|Concept |Seam 2 | CDI
 
-No annotation, however, an extension can observe the
-`ProcessAnnotatedType` event and call the `veto()` method.
+|explicit prevention from installation | `@Install(false)` | No annotation, however, an extension can observe the `@ProcessAnnotatedType` event and call the `veto()` method.
 
-installation dependencies
+|installation dependencies | `@Install(dependencies = "foo")` | No match
 
-code,wikiPreformatted------------------------------
-@Install(dependencies = "foo")
-------------------------------
-
-No match
-
-bean selection based component ordering (precedence)
-
-code,wikiPreformatted---------------------------
-@Install(precedence = MOCK)
----------------------------
-
-code,wikiPreformatted--------------
-@@Alternative@
---------------
-
-or
-
-code,wikiPreformatted------------
-@Specializes
-------------
-
-
+|bean selection based component ordering (precedence) | `@Install(precedence = MOCK)` | `@Alternative` or `@Specializes`

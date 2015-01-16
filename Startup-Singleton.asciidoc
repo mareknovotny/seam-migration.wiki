@@ -1,24 +1,24 @@
-[[startupseam-2-provides-the-startup-annotation-that-can-be-applied-to-an-application-or-session-scoped-component.-a-startupannotated-component-is-instantiated-immediately-after-the-context-is-started-up-instead-of-instantiating-the-component-lazily-when-first-needed-by-a-client.-there-are-two-possible-alternatives-in-java-ee-6-ejb-singleton-beans-which-can-be-marked-to-be-instantiated-eagerly-at-application-startup-using-the-startup-annotation.-combined-with-the-fact-that-these-components-can-benefit-from-declarative-transaction-management-these-components-are-good-candidates-for-performing-database-imports-etc.-observing-solders-events-which-notify-the-component-when-the-application-starts-or-when-the-request-or-session-context-is-activated-due-to-a-servlet-request.]]
-`Startup
+[[startupseam-2]]
+Startup
+~~~~~~~
 
-Seam 2 provides the ``Startup` annotation that can be applied to an
+Seam 2 provides the `@Startup` annotation that can be applied to an
 application or session scoped component. A
-`Startup`[line-through]*annotated component is instantiated immediately
+`@Startup` annotated component is instantiated immediately
 after the context is started up, instead of instantiating the component
 lazily when first needed by a client.
- +
+
 There are two possible alternatives in Java EE 6:
- +
+
 * EJB
 http://download.oracle.com/javaee/6/tutorial/doc/gipjg.html#gipim[Singleton]
-beans* which can be marked to be instantiated eagerly at application
+beans which can be marked to be instantiated eagerly at application
 startup using the
 http://download.oracle.com/javaee/6/api/javax/ejb/Startup.html[@Startup]
 annotation. Combined with the fact that these components can benefit
 from declarative transaction management, these components are good
-candidates for performing database imports, etc. +
+candidates for performing database imports, etc.
+
 * Observing
-http://docs.jboss.org/seam/3/solder/snapshot/reference/en-US/html/servlet-events.html[Solder’s
-events] which notify the component when the application starts or when
+http://docs.jboss.org/cdi/spec/1.1/cdi-spec.html#builtin_contexts[CDI's 1.1+ built-in events] which notify the component when the application starts or when
 the request or session context is activated due to a servlet request.
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

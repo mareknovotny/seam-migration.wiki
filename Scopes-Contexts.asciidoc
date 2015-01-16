@@ -41,14 +41,14 @@ itself proxyable or
 Corresponding scopes:
 
 [cols=",",]
-|=======================================================================
-|_. Seam 2 Scope |CDI Scope
+|===
+| Seam 2 Scope ^| CDI Scope
 
-|Event |Request
+| Event | Request
 
-|Session |Session
+| Session | Session
 
-|Stateless |No direct corresponding scope. The stateless scope is using
+|Stateless | No direct corresponding scope. The stateless scope is using
 primarily for Stateless Session Beans (EJB) in Seam 2. A Stateless
 session bean can be bound to the `@Dependent` context in a CDI
 application.
@@ -65,5 +65,4 @@ stopping/starting a long-running conversation.
 
 |No direct match |Conversation - covers only long-running conversations,
 where the boundaries are explicitly set by the programmer.
-|=======================================================================
 

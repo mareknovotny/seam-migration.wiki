@@ -22,36 +22,32 @@ qualifiers to determine which observer methods are notified of the event
 http://docs.jboss.org/cdi/spec/1.0/html/events.html#d0e6686)[observer
 resolution rules].
 
-Seam 2
+|===
+| | Seam 2 | CDI
 
-CDI
-
-Raising event
-
-code,wikiPreformatted------------------------------------
-code,wikiPreformatted
+|Raising event ^a| 
+------------------------------------
 Events.instance().raiseEvent(“foo”);
 ------------------------------------
-
-code,wikiPreformatted------------------------- code,wikiPreformatted
-@Inject 
-private Event<Foo> event;
+ a| 
+----------------------
+@Inject private Event<Foo> event;
 
 // in code
 event.fire(new Foo());
+----------------------
+
+|Observing an event a| 
 -------------------------
-
-Observing an event
-
-code,wikiPreformatted------------------------- code,wikiPreformatted
 @Observer("foo")
 public void observe() { }
 -------------------------
-
-code,wikiPreformatted-----------------------------------------
-code,wikiPreformatted
+a|
+-----------------------------------------
 public void observe(@Observes Foo foo) {}
 -----------------------------------------
+
+|===
 
 The CDI specification itself supports both synchronous delivery of
 events as well as transactional observer methods which are invoked in
@@ -66,70 +62,71 @@ specification. These types of event delivery can be implemented either
 using facilities provided by other parts of the Java EE platform (EJB)
 or by portable extensions.
 
-Delivery mode
+[cols="^,<,<", options="header"]
+|===
+^|Delivery mode ^| Seam 2 - Raising events +
+ _(observing is always same as shown above)_ ^|CDI - Observing events +
+ _(raising is always same as shown above)_
 
-Seam 2 - Raising events (observing is  +
-always same as above)
-
-CDI - Observing events (raising is  +
-always same as above)
-
-Synchronous
+|*Synchronous* a|
 
 ------------------------------------
 Events.instance().raiseEvent(“foo”);
 ------------------------------------
-
+a|
 -----------------------------------------
 public void observe(@Observes Foo foo) {}
 -----------------------------------------
 
-Transaction success phase
+|*Transaction success phase* a|
 
 ----------------------------------------
 Events.instance()
    .raiseTransactionSuccessEvent(“foo”);
 ----------------------------------------
-
+a|
 -----------------------------------------------------
 public void observe(
   @Observes(during = TransactionPhase.AFTER_SUCCESS) 
   Foo foo) { }
 -----------------------------------------------------
 
-Transaction completion phase
+|*Transaction completion phase* a|
 
 ------------------------------------------
 Events.instance()
   .raiseTransactionCompletionEvent(“foo”);
 ------------------------------------------
-
+a|
 --------------------------------------------------------
 public void observe(
   @Observes(during = TransactionPhase.AFTER_COMPLETION) 
   Foo foo) { }
 --------------------------------------------------------
 
-Asynchronous
+|*Asynchronous* a|
 
 ------------------------------------------
 Events.instance()
   .raiseTransactionCompletionEvent(“foo”);
 ------------------------------------------
 
-No direct alternative. Can be implemented using EJB  +
-`Asynchronous</code> methods.
-<pre><code>`Stateless +
-public clazz FooObserver \{ +
- `Asynchronous
-  public void observe(`Observes Foo foo) \{ } +
-}
+a|No direct alternative. Can be implemented using EJB  +
+`@Asynchronous` annotated methods.
 
-Timed
+-----------------------------------------------
+@Stateless +
+public clazz FooObserver \{ +
+ @Asynchronous
+ public void observe(`Observes Foo foo) \{ } +
+}
+-----------------------------------------------
+
+|*Timed* a|
 
 -----------------------------------------------
 Events.instance()
   .raiseTimedEvent(“foo”, new Schedule(1000l));
 -----------------------------------------------
 
-No direct alternative. Can be implemented using EJB `TimerService`.
+|No direct alternative. Can be implemented using EJB `@TimerService`.

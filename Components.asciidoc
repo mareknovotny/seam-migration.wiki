@@ -1,0 +1,6 @@
+== Seam 2 Components and its alternatives in Java EE 6
+
+TODO
+
+Actually not sure what is meant by this, the actual Components class
+or something else?

@@ -1,0 +1,3 @@
+== Convert Seam 2 JSF tags to JSF2 equivalents
+
+TODO
