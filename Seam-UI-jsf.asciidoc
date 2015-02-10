@@ -5,7 +5,7 @@ Seam 2 has got usefull set of JSF UI controls which was unique in comparison to 
 The following table tries to solve migration to standard JSF 2.x controls or tags.
 
 .Seam 2 UI controls alternatives in JSF 2
-[width="95%",frame="topbot",options="header"]
+[width="80%",frame="topbot",options="header"]
 |=======
 |Seam 2 tag      |JSF 2 equivalent |Note
 |`s:button`        |`h:button`        |action attribute maps to outcome, and there is no propagation attribute.
