@@ -1,4 +1,4 @@
-== Convert Seam 2 JSF tags to JSF2 equivalents
+== Seam 2 UI controls migration to JSF
 
 Seam 2 has got usefull set of JSF UI controls which was unique in comparison to JSF UI controls or extended the existing JSF UI tags.
 
