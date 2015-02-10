@@ -1,6 +1,19 @@
-== Seam 2 Components and its alternatives in Java EE 6
+== Major differences between Seam 2 and CDI model
+reference https://rvokal.fedorapeople.org/devconf2012/mkouba-cdi4seam2dev.pdf
 
-TODO
+Seam 2 uses as a basic building block a https://docs.jboss.org/seam/2.3.1.Final/reference/html/concepts.html#d0e3682[component]. While Java EE 6 and CDI defines a http://docs.oracle.com/javaee/6/tutorial/doc/gjfzi.html[managed bean] as basic building block.
 
-Actually not sure what is meant by this, the actual Components class
-or something else?
+While both Seam 2 and CDI supports definition of metadata with help of annotation, Seam 2 XML configuration was left uncovered in CDI specification.
+
+.Differences in component models
+[width="80%",frame="topbot",options="header"]
+|=======
+|Seam 2        | CDI          | Note
+|Session Bean  | Session Bean |
+|Java Bean      | Managed Bean |
+|Factory method|Producer method/field |
+|Message-driven Bean | Message-driven Bean | In Seam 2 MDB may not be bound to a Seam context
+|Entity Bean   | Entity Bean | In Seam 2 Entity beans do not support bijection or context demarcation
+| 	       | Resource | in Java EE 6/CDI represents a reference to a Java EE resource
+|Component   | a Portable Extension | it may provide other kinds of beans
+|=======
