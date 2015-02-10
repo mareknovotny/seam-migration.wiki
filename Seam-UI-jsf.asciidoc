@@ -1,3 +1,48 @@
 == Convert Seam 2 JSF tags to JSF2 equivalents
 
-TODO
+Seam 2 has got usefull set of JSF UI controls which was unique in comparison to JSF UI controls or extended the existing JSF UI tags.
+
+The following table tries to solve migration to standard JSF 2.x controls or tags.
+
+.Seam 2 UI controls alternatives in JSF 2
+[width="95%",frame="topbot",options="header"]
+|=======
+|Seam 2 tag      |JSF 2 equivalent |Note
+|`s:button`        |`h:button`        |action attribute maps to outcome, and there is no propagation attribute.
+|`s:link`          |`h:link`          |action attribute maps to outcome, and there is no propagation attribute.
+|`s:conversationId`|No direct mapping | 
+|`s:conversationPropagation` | No direct mapping |
+|`s:taskId`        |No direct mapping |
+|`s:defaultAction`    |No direct mapping  |
+|`s:convertDateTime`  |`f:convertDateTime type="time" pattern="kk:mm:ss"`  |A similar affect can be achieved by using the standard `f:convertDateTime` and setting the locale, or setting the context-param `javax.faces.DATETIMECONVERTER_DEFAULT_TIMEZONE_IS_SYSTEM_TIMEZONE` to `true`
+
+|`s:convertEntity`  |No direct mapping | you can use `f:converter converterId="<yourConverterClass>"`
+|`s:convertEnum`    |No direct mapping  |A custom converter is recommended to use the standard JSF enum converter as a base.
+|`s:convertAtomicBoolean` |No direct mapping | A custom converter is recommended to use
+|`s:convertAtomicInteger` |No direct mapping | A custom converter is recommended to use
+|`s:convertAtomicLong`   	  |No direct mapping | A custom converter is recommended to use
+|`s:validateEquality`    | No direct mapping  a| .Use respective f:validate*  
+ * `f:validateDoubleRange`
+ * `f:validateLength`
+ * `f:validateLongRange`
+ * `f:validateRequired`
+|`s:validate`            |`f:validateBean` |
+|`s:validateAll`         |No direct mapping |`f:validateBean` or if used Richfaces `rich:validator` can achieve similar affects.
+|`s:decorate`   |No direct mapping |There is no direct mapping for this, however the same functionality can be achieved with the https://raw.githubusercontent.com/seam/migration/develop/open18_java_ee_6/src/main/java/org/open18/ui/component/UIInputContainer.java[*UIInputContainer*] and a composite container, both of which are in the https://github.com/seam/migration/blob/develop/open18_java_ee_6[Open18 migration] as example (https://raw.githubusercontent.com/seam/migration/develop/open18_java_ee_6/src/main/webapp/resources/components/input.xhtml[input.xhtml]).
+|`s:div`          |No direct mapping |Could be done with an `h:panelGroup layout="block"` or a 
+`ui:fragment` containing a `div`.
+|`s:span`    |No direct mapping | similar output can be achieved by `h:panelGroup` or a `ui:fragment` with a `span` element
+|`s:fragment`|`ui:fragment`       |
+|`s:label`   |No direct mapping     |`h:outputLabel` is similar.
+|`s:message` |No direct mapping | even you can achieve the same with `h:message for="name" errorClass="invalid"` or better with http://richfaces.jboss.org/[Richfaces] `rich:message`
+|`s:formattedText  |No direct mapping |
+|`s:token`         |No direct mapping |
+|`s:enumItem`      |No direct mapping |
+|`s:selectItems`   |`h:selectItems`   |
+|`s:fileUpload`    |No direct mapping | If you use http://richfaces.jboss.org/[Richfaces] you can have similar functionality with `rich:fileUpload`
+|`s:cache`         |No direct mapping |
+|`s:resource`      |No direct mapping |
+|`s:download`      |No direct mapping | 
+|`s:graphicImage`  |No direct mapping | still you can use `h:graphicImage` as Seam extends JSF control
+|`s:remote`        |No direct mapping |
+|=======
