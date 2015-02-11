@@ -1,19 +1,69 @@
-== Major differences between Seam 2 and CDI model
+== Model differences
 reference https://rvokal.fedorapeople.org/devconf2012/mkouba-cdi4seam2dev.pdf
 
-Seam 2 uses as a basic building block a https://docs.jboss.org/seam/2.3.1.Final/reference/html/concepts.html#d0e3682[component]. While Java EE 6 and CDI defines a http://docs.oracle.com/javaee/6/tutorial/doc/gjfzi.html[managed bean] as basic building block.
+Seam 2 uses as a basic building block a https://docs.jboss.org/seam/2.3.1.Final/reference/html/concepts.html#d0e3682[Component]. While Java EE 6 and CDI defines a http://docs.jboss.org/cdi/spec/1.1/cdi-spec.html#managed_beans[Managed Bean] as basic building block.
 
-While both Seam 2 and CDI supports definition of metadata with help of annotation, Seam 2 XML configuration was left uncovered in CDI specification.
+While both Seam 2 and CDI supports definition of metadata with help of annotations, Seam 2 XML configuration was left uncovered in CDI specification.
 
-.Differences in component models
+.Differences in component model
 [width="80%",frame="topbot",options="header"]
 |=======
 |Seam 2        | CDI          | Note
 |Session Bean  | Session Bean |
 |Java Bean      | Managed Bean |
-|Factory method|Producer method/field |
+|Factory method|Producer method/field | Producer can inject parameters into method while Seam 2 Factory method not
 |Message-driven Bean | Message-driven Bean | In Seam 2 MDB may not be bound to a Seam context
 |Entity Bean   | Entity Bean | In Seam 2 Entity beans do not support bijection or context demarcation
 | 	       | Resource | in Java EE 6/CDI represents a reference to a Java EE resource
 |Component   | a Portable Extension | it may provide other kinds of beans
 |=======
+
+Additionally there are some differences how a Managed Bean is defined in comparison to Seam 2 Component. Look in the following table.
+
+.Component metadata differences
+[width="80%",frame="topbot",options="header"]
+|=======
+|Seam 2 component         | CDI Managed Bean | Note
+|must have `@Name`        |no need to have it| do not have to have `@Named`
+|available in EL |  only if `@Named` is defined|
+|Bijection       | no bijection |
+|seam.properties or components.xml| beans.xml|
+|explicit definition | implicit recognition | every Java class in the bean archive that meets certain conditions is implicitly recognized as a managed bean - no special declaration is required, while Seam 2 needs `@Name` or inclusion in XML descriptor
+|=======
+
+
+.Component/Managed Bean metadata
+[width="80%",frame="topbot",options="header"]
+|=======
+|Seam 2          | CDI 
+|name -> `@Name` |name (optional) `@Named`
+|scope -> `@Scope` | scope -> every scope has special annotation
+a|roles -> `@Roles` +
+ – single Java class to act as a base for multiple components (comprises name and a scope) a| Bean type and `@Qualifier` +
+ - used to distinguish between multiple components sharing the same bean type 
+|conditional installation -> `@Install` | conditional installation -> `@Alternative`,`@Specializes`,`@Veto`,`@Requires`
+|=======
+
+=== Asynchronicity
+
+Seam 2 supports asynchronous method invocation via Dispatcher available components. There are 4 implementations like TimerService or Quartz Scheduler implementation. 
+
+In contrast CDI does not specify asynchronous method invocation and you need to rely on EJB `@Asynchronous` observer methods
+
+=== Seam Bijection
+
+Bijection is performed dynamically via an Interceptor for *every a component method invocation*. 
+Bijection is bidirectional injection and outjection.
+
+CDI doesn't supports Bijection and does a Static injection, it is performed only once per component lifecycle:
+
+* when creating contextual objects
+* injection points: constructor, field, initializer method
+* typesafe resolution - the process of matching a bean to an injection point
+  * bean is assignable to a given injection point if it has a bean type that matches the required type has all the required qualifiers
+* ambiguous and unsatisfied dependency is an error
+* no outjection and disinjection
+* beans are initialized automatically
+
+
+
