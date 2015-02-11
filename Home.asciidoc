@@ -13,7 +13,7 @@ in this repository.
 * link:wiki/Configuration[Configuration]
 * link:wiki/Events[Events]
 * link:wiki/Interceptors[Interceptors]
-* link:wiki/Navigation[Navigation]
+* link:wiki/Navigation-in-pages.xml-or-*.page.xml[Navigation]
 * link:wiki/Seam-UI-jsf[Seam UI JSF controls]
 * link:wiki/Components[Seam 2 components]
 * link:wiki/Decorators[Decorators]
