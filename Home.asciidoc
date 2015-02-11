@@ -17,4 +17,3 @@ in this repository.
 * link:wiki/Seam-UI-jsf[Seam UI JSF controls]
 * link:wiki/Components[Seam 2 components]
 * link:wiki/Decorators[Decorators]
-* link:wiki/Memory-Model[Memory Model]
