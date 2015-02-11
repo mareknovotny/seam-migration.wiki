@@ -1,5 +1,4 @@
 == Model differences
-reference https://rvokal.fedorapeople.org/devconf2012/mkouba-cdi4seam2dev.pdf
 
 Seam 2 uses as a basic building block a https://docs.jboss.org/seam/2.3.1.Final/reference/html/concepts.html#d0e3682[Component]. While Java EE 6 and CDI defines a http://docs.jboss.org/cdi/spec/1.1/cdi-spec.html#managed_beans[Managed Bean] as basic building block.
 
