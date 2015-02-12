@@ -1,0 +1,104 @@
+== Security 
+
+The Seam 2 Security API provides a multitude of security-related features for a Seam-based application, covering areas as:
+
+* Authentication - an extensible, JAAS-based authentication layer that allows users to authenticate against any security provider.
+* Identity Management - an API for managing a Seam application's users and roles at runtime.
+* Authorization - an extremely comprehensive authorization framework, supporting user roles, persistent and rule-based permissions, and a pluggable permission resolver for easily implementing customised security logic.
+* Permission Management - a set of built-in Seam components to allow easy management of an application's security policy.
+* CAPTCHA support - to assist in the prevention of automated software/scripts abusing your Seam-based site.
+
+All of these areas and much more than Seam 2 Security covered are implemented by http://www.picketlink.org[Picketlink] which is integrated with CDI technology and have very similar API to Seam 2 Security API.
+
+Picketlink is distributed as Wildfly/EAP module so you can easily get its Identity Management and Federation features into your application by referencing it in *jboss-deployment-structure.xml* file in your application archive. See http://docs.jboss.org/picketlink/2/latest/reference/html/chap-PicketLink_Subsystem.html[Picketlink JBoss AS subsystem]
+
+=== Authentication
+
+Seam 2 configuration simplified form of authentication requires the identity component to be configured in *components.xml*:
+
+.Seam 2 security component setup
+```
+<components>
+   ...
+   
+   <security:identity authenticate-method="#{authenticator.authenticate}"/>
+   
+   ...
+</components>
+```
+
+and you need to provide Seam component - `@Name(authenticator)` with implemented `authenticate` method. With Picketlink it is just annotated authenticator class like:
+
+.Picketlink simple authentication
+```
+@PicketLink
+public class SimplePicketlinkAuthenticator extends BaseAuthenticator {
+
+    @Inject DefaultLoginCredentials credentials;
+
+    @Override
+    public void authenticate() { ... }
+}
+```
+
+Migration is pretty straightforward so look for more details at http://docs.jboss.org/picketlink/2/latest/reference/html/sect-The_Authentication_Process.html[PicketLink documentation]
+
+=== Authorization
+
+Instead of Seam 2 *components.xml* specific configuration you need to paste this interceptor setup in CDI descriptor *beans.xml* placed in WEB-INF or META-INF directory and from now Picketlink will intercept all invocations to your CDI beans and check for authorization rules and policies before processing their methods.
+
+.Security setup in *beans.xml* 
+```
+<interceptors>
+	<class>org.apache.deltaspike.security.impl.extension.SecurityInterceptor</class>
+</interceptors>
+```
+
+=== Identity Management
+
+http://docs.jboss.org/picketlink/2/latest/reference/html/chap-Identity_Management_-_Overview.html[Identity Management] is fundamental module of Picketlink which you can easily migrate from Seam 2 IDM model.
+
+
+=== Captcha support
+
+Picketlink can use http://www.google.com/recaptcha/intro/index.html[Google's reCaptcha] implementation service, look at https://github.com/jboss-developer/jboss-picketlink-quickstarts/tree/master/picketlink-authentication-recaptcha[Picketlink quickstart demo] for learning. 
+
+=== Seam 2 Security annotations
+
+The following table suggest the annotation migration alternatives for Picketlink.
+
+TODO 
+
+.Annotation alternatives
+[width="80%",frame="topbot",options="header"]
+|===
+|Seam Security | Picketlink |
+|Identifier| Picketlink |
+|Admin| Picketlink |
+|PasswordSalt| Picketlink |
+|TokenUsername| Picketlink |
+|TokenValue| Picketlink |
+|`@Restrict` | `@Restrict` |
+|UserPrincipal| Picketlink |
+|UserEnabled| Picketlink |
+|UserFirstName| Picketlink |
+|UserRoles| Picketlink |
+|UserLastName| Picketlink |
+|UserPassword| Picketlink |
+|RoleConditional| Picketlink |
+|RoleCheck| Picketlink |
+|RoleGroups| Picketlink |
+|RoleName| Picketlink |
+|Insert| Picketlink |
+|Update| Picketlink |
+|Read| Picketlink |
+|`@Delete`| Picketlink |
+|PermissionCheck | Picketlink |
+|Permission| Picketlink |
+|Permissions| Picketlink |
+|PermissionTarget| Picketlink |
+|PermissionRole| Picketlink |
+|PermissionDiscriminator| Picketlink |
+|PermissionAction| Picketlink |
+|PermissionUser| Picketlink |
+|===
