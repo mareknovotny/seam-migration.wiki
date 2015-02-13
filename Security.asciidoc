@@ -8,7 +8,7 @@ The Seam 2 Security API provides a multitude of security-related features for a 
 * Permission Management - a set of built-in Seam components to allow easy management of an application's security policy.
 * CAPTCHA support - to assist in the prevention of automated software/scripts abusing your Seam-based site.
 
-All of these areas and much more than Seam 2 Security covered are implemented by http://www.picketlink.org[Picketlink] which is integrated with CDI technology and have very similar API to Seam 2 Security API.
+All of these areas and much more than Seam 2 Security covered are implemented by http://www.picketlink.org[Picketlink] which is integrated with CDI technology and have very similar API to Seam 2 Security API. See a https://developer.jboss.org/thread/152340[thread discussing the evolution]
 
 Picketlink is distributed as Wildfly/EAP module so you can easily get its Identity Management and Federation features into your application by referencing it in *jboss-deployment-structure.xml* file in your application archive. See http://docs.jboss.org/picketlink/2/latest/reference/html/chap-PicketLink_Subsystem.html[Picketlink JBoss AS subsystem]
 
@@ -67,38 +67,37 @@ Picketlink can use http://www.google.com/recaptcha/intro/index.html[Google's reC
 
 The following table suggest the annotation migration alternatives for Picketlink.
 
-TODO 
 
 .Annotation alternatives
 [width="80%",frame="topbot",options="header"]
 |===
 |Seam Security | Picketlink |
-|Identifier| Picketlink |
-|Admin| Picketlink |
-|PasswordSalt| Picketlink |
-|TokenUsername| Picketlink |
-|TokenValue| Picketlink |
+|`@Identifier`| `@Identifier` |
+|`@PasswordSalt`| No direct mapping |
+|`@TokenUsername`| No direct mapping |
+|`@TokenValue`| No direct mapping |
 |`@Restrict` | `@Restrict` |
-|UserPrincipal| Picketlink |
-|UserEnabled| Picketlink |
-|UserFirstName| Picketlink |
-|UserRoles| Picketlink |
-|UserLastName| Picketlink |
-|UserPassword| Picketlink |
-|RoleConditional| Picketlink |
-|RoleCheck| Picketlink |
-|RoleGroups| Picketlink |
-|RoleName| Picketlink |
-|Insert| Picketlink |
-|Update| Picketlink |
-|Read| Picketlink |
-|`@Delete`| Picketlink |
-|PermissionCheck | Picketlink |
-|Permission| Picketlink |
-|Permissions| Picketlink |
-|PermissionTarget| Picketlink |
-|PermissionRole| Picketlink |
-|PermissionDiscriminator| Picketlink |
-|PermissionAction| Picketlink |
-|PermissionUser| Picketlink |
+|`@UserPrincipal`| No direct mapping | Picketlink uses `@IdentityStereotype(USER)` for a class and `@StereotypeProperty` for class field or method
+|`@UserEnabled`| No direct mapping |  Picketlink uses `@IdentityStereotype(USER)` for a class and `@StereotypeProperty` for class field or method
+|`@UserFirstName`| No direct mapping |  Picketlink uses `@IdentityStereotype(USER)` for a class and `@StereotypeProperty(IDENTITY_USER_NAME)` for class field or method
+|`@UserRoles`| No direct mapping |  Picketlink uses `@IdentityStereotype(USER)` for a class and `@StereotypeProperty()` for class field or method
+|`@UserLastName`| No direct mapping  | Picketlink uses `@IdentityStereotype(USER)` for a class and `@StereotypeProperty(IDENTITY_USER_NAME)` for class field or method 
+|`@UserPassword`| No direct mapping  |  Picketlink uses `@IdentityStereotype(USER)` for a class and `@StereotypeProperty` for class field or method
+|`@Admin`| `@RolesAllowed("Administrator")` |
+|`@RoleConditional`| No direct mapping |
+|`@RoleCheck`| `@RolesAllowed` |
+|`@RoleGroups`| `@GroupsAllowed` |
+|`@RoleName`| No direct mapping | Picketlink uses `@IdentityStereotype(ROLE)` for a class and `@StereotypeProperty(IDENTITY_ROLE_NAME)` for class field or method 
+|`@Insert`| `@AllowedOperations({@AllowedOperation(value = "CREATE")})` |
+|`@Update`| `@AllowedOperations({@AllowedOperation(value = "UPDATE")})`  |
+|`@Read`| `@AllowedOperations({@AllowedOperation(value = "READ")})`  |
+|`@Delete`| `@AllowedOperations({@AllowedOperation(value = "DELETE")})`  |
+|`@PermissionCheck` | No direct mapping  | you can use http://deltaspike.apache.org/documentation/security.html#_integrating_third_party_security_frameworks[Apache Deltaspike Security] for creating your own security annotation
+|`@Permission`|  No direct mapping |
+|`@Permissions`|  No direct mapping |
+|`@PermissionTarget`| No direct mapping |
+|`@PermissionRole`| No direct mapping |
+|`@PermissionDiscriminator`| No direct mapping |
+|`@PermissionAction`| No direct mapping |
+|`@PermissionUser`| No direct mapping |
 |===
