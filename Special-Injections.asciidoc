@@ -17,7 +17,7 @@ annotation or can be implied from the name of an injection point.
 private Long id;
 -----------------
 
-Java EE 6 doesn’t have an annotation for this, however, the JSF 2 spec
+Java EE 6 doesn't have an annotation for this, however, the JSF 2 spec
 now has `<f:viewParam />` which can be used instead.
 
 [[loggerseam-2]]
@@ -27,7 +27,7 @@ Seam 2 provides a http://docs.jboss.org/seam/latest/reference/html/concepts.html
 
 Java EE 6 does not have anything that correlates to this.
 
-=== DataModel - (`@DataModel`, `@DataModelSelection`,`@DataModelSelectionIndex`)
+=== DataModel -- (`@DataModel`, `@DataModelSelection`,`@DataModelSelectionIndex`)
 
 In the old JSF 1.x days, due to limitations of the Expression Language,
 it was common to use data collections wrapped within

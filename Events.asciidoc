@@ -12,7 +12,7 @@ method is notified when an event of a matching type is fired. An event
 can carry additional objects which are passed as method parameters to
 the observer method. Synchronous delivery, as well as other types such
 as asynchronous, timed and transaction-bound delivery modes are
-supported - these are summarized below.
+supported -- these are summarized below.
 
 Unlike Seam 2, the process of observer method resolution is type-safe in
 CDI. A CDI event is represented by a payload (any Java object) and a set
@@ -25,11 +25,11 @@ resolution rules].
 |===
 | | Seam 2 | CDI
 
-|Raising event ^a| 
+|Raising event ^a|
 ------------------------------------
 Events.instance().raiseEvent(“foo”);
 ------------------------------------
- a| 
+ a|
 ----------------------
 @Inject private Event<Foo> event;
 
@@ -37,7 +37,7 @@ Events.instance().raiseEvent(“foo”);
 event.fire(new Foo());
 ----------------------
 
-|Observing an event a| 
+|Observing an event a|
 -------------------------
 @Observer("foo")
 public void observe() { }
@@ -64,8 +64,8 @@ or by portable extensions.
 
 [cols="^,<,<", options="header"]
 |===
-^|Delivery mode ^| Seam 2 - Raising events +
- _(observing is always same as shown above)_ ^|CDI - Observing events +
+^|Delivery mode ^| Seam 2 -- Raising events +
+ _(observing is always same as shown above)_ ^|CDI -- Observing events +
  _(raising is always same as shown above)_
 
 |*Synchronous* a|
@@ -87,7 +87,7 @@ Events.instance()
 a|
 -----------------------------------------------------
 public void observe(
-  @Observes(during = TransactionPhase.AFTER_SUCCESS) 
+  @Observes(during = TransactionPhase.AFTER_SUCCESS)
   Foo foo) { }
 -----------------------------------------------------
 
@@ -100,7 +100,7 @@ Events.instance()
 a|
 --------------------------------------------------------
 public void observe(
-  @Observes(during = TransactionPhase.AFTER_COMPLETION) 
+  @Observes(during = TransactionPhase.AFTER_COMPLETION)
   Foo foo) { }
 --------------------------------------------------------
 

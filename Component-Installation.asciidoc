@@ -1,5 +1,5 @@
 [[install---conditional-installationseam-2-offers-the-install-annotation-for-controlling-whether-a-given-bean-should-be-installed-or-not.-the-following-concepts-are-supported-and-can-be-configured-using-the-annotation]]
-Install - Conditional installation
+Install -- Conditional installation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Seam 2 offers the `@Install` annotation for controlling whether a given
@@ -8,7 +8,7 @@ and can be configured using the annotation:
 
 * explicit prevention from installation
 * installation dependencies
-* bean selection based component ordering (precedence)
+* bean specialization
 
 The CDI specification itself does not define a single replacement for
 all the functionality represented by the

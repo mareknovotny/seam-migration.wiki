@@ -15,7 +15,7 @@ Besides, CDI provides richer initialization facilities such as:
 
 * dependency injection using the bean constructor (which allow for using
 dependency injection in *immutable objects*)
-* dependency injection using initializers methods
+* dependency injection using initializer methods
 
 See the
 http://docs.jboss.org/cdi/spec/1.0/html/injectionelresolution.html#instantiation[CDI

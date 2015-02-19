@@ -10,11 +10,11 @@ While both Seam 2 and CDI supports definition of metadata with help of annotatio
 |Seam 2        | CDI          | Note
 |Session Bean  | Session Bean |
 |Java Bean      | Managed Bean |
-|Factory method|Producer method/field | Producer can inject parameters into method while Seam 2 Factory method not
+|Factory method|Producer method/field | A producer can inject parameters into a method while Seam 2 Factory method can not
 |Message-driven Bean | Message-driven Bean | In Seam 2 MDB may not be bound to a Seam context
 |Entity Bean   | Entity Bean | In Seam 2 Entity beans do not support bijection or context demarcation
-| 	       | Resource | in Java EE 6/CDI represents a reference to a Java EE resource
-|Component   | a Portable Extension | it may provide other kinds of beans
+| 	       | Resource | Reference to a Java EE resource
+|Component   | Portable Extension | It may provide other kinds of beans
 |=======
 
 Additionally there are some differences how a Managed Bean is defined in comparison to Seam 2 Component. Look in the following table.
@@ -27,19 +27,19 @@ Additionally there are some differences how a Managed Bean is defined in compari
 |available in EL |  only if `@Named` is defined|
 |Bijection       | no bijection |
 |seam.properties or components.xml| beans.xml|
-|explicit definition | implicit recognition | every Java class in the bean archive that meets certain conditions is implicitly recognized as a managed bean - no special declaration is required, while Seam 2 needs `@Name` or inclusion in XML descriptor
+|explicit definition | implicit recognition | every Java class in the bean archive that meets certain conditions is implicitly recognized as a managed bean -- no special declaration is required, while Seam 2 needs `@Name` or inclusion in XML descriptor
 |=======
 
 
 .Component/Managed Bean metadata
 [width="80%",frame="topbot",options="header"]
 |=======
-|Seam 2          | CDI 
+|Seam 2          | CDI
 |name -> `@Name` |name (optional) `@Named`
 |scope -> `@Scope` | scope -> every scope has special annotation
 a|roles -> `@Roles` +
  – single Java class to act as a base for multiple components (comprises name and a scope) a| Bean type and `@Qualifier` +
- - used to distinguish between multiple components sharing the same bean type 
+ -- used to distinguish between multiple components sharing the same bean type
 |conditional installation -> `@Install` | conditional installation -> `@Alternative`,`@Specializes`,`@Veto`,`@Requires`
 |=======
 
@@ -47,22 +47,19 @@ a|roles -> `@Roles` +
 
 Seam 2 supports asynchronous method invocation via Dispatcher available components. Several implementations are available, like TimerService or Quartz Scheduler.
 
-In contrast CDI does not specify asynchronous method invocation and you need to rely on EJB `@Asynchronous` observer methods
+In contrast CDI does not specify asynchronous method invocation and you need to rely on EJB `@Asynchronous` observer methods.
 
 === Seam Bijection
 
-Bijection is performed dynamically via an Interceptor for *every a component method invocation*. 
+Bijection is performed dynamically via an Interceptor for *every component method invocation*.
 Bijection is bidirectional injection and outjection.
 
-CDI doesn't supports Bijection and does a Static injection, it is performed only once per component lifecycle:
+CDI doesn't support bijection and does a static injection, which is performed only once per component lifecycle:
 
 * when creating contextual objects
 * injection points: constructor, field, initializer method
-* typesafe resolution - the process of matching a bean to an injection point
+* typesafe resolution -- the process of matching a bean to an injection point
   * bean is assignable to a given injection point if it has a bean type that matches the required type has all the required qualifiers
 * ambiguous and unsatisfied dependency is an error
 * no outjection and disinjection
 * beans are initialized automatically
-
-
-

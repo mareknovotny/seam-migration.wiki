@@ -1,4 +1,0 @@
-== Interceptors vs. Decorators
-
-Seam 2 uses Interceptors for intercepting the lifecycle of Seam components. CDI on the other hand uses Decorators which are similar to Interceptors, but it doesn't have the generality of an interceptor, it intercepts invocations only
-for a certain interface, and directly implement operations with business semantics.

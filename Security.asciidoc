@@ -1,38 +1,40 @@
-== Security 
+== Security
 
-The Seam 2 Security API provides a multitude of security-related features for a Seam-based application, covering areas as:
+The Seam 2 Security API provides a multitude of security-related features:
 
-* Authentication - an extensible, JAAS-based authentication layer that allows users to authenticate against any security provider.
-* Identity Management - an API for managing a Seam application's users and roles at runtime.
-* Authorization - an extremely comprehensive authorization framework, supporting user roles, persistent and rule-based permissions, and a pluggable permission resolver for easily implementing customised security logic.
-* Permission Management - a set of built-in Seam components to allow easy management of an application's security policy.
-* CAPTCHA support - to assist in the prevention of automated software/scripts abusing your Seam-based site.
+* Authentication -- an extensible, JAAS-based authentication layer that allows users to authenticate against any security provider.
+* Identity Management -- an API for managing a Seam application's users and roles at runtime.
+* Authorization -- an extremely comprehensive authorization framework, supporting user roles, persistent and rule-based permissions, and a pluggable permission resolver for easily implementing customised security logic.
+* Permission Management -- a set of built-in Seam components to allow easy management of an application's security policy.
+* CAPTCHA support -- to assist in the prevention of automated software/scripts abusing your Seam-based site.
 
-All of these areas and much more than Seam 2 Security covered are implemented by http://www.picketlink.org[Picketlink] which is integrated with CDI technology and have very similar API to Seam 2 Security API. See a https://developer.jboss.org/thread/152340[thread discussing the evolution]
+All of these areas and much more than Seam 2 Security covered are implemented by http://www.picketlink.org[PicketLink] which is integrated with CDI technology and has an API very similar to that of Seam 2 Security. See a https://developer.jboss.org/thread/152340[thread discussing the evolution].
 
-Picketlink is distributed as Wildfly/EAP module so you can easily get its Identity Management and Federation features into your application by referencing it in *jboss-deployment-structure.xml* file in your application archive. See http://docs.jboss.org/picketlink/2/latest/reference/html/chap-PicketLink_Subsystem.html[Picketlink JBoss AS subsystem]
+PicketLink is distributed as a WildFly/EAP module so you can easily get its Identity Management and Federation features into your application by referencing it in *jboss-deployment-structure.xml* file in your application archive. See http://docs.jboss.org/picketlink/2/latest/reference/html/chap-PicketLink_Subsystem.html[PicketLink JBoss AS subsystem].
 
 === Authentication
 
-Seam 2 configuration simplified form of authentication requires the identity component to be configured in *components.xml*:
+The simplest way to enable authentication in Seam 2 was to include the identity component in *components.xml*:
 
 .Seam 2 security component setup
 ```
 <components>
    ...
-   
+
    <security:identity authenticate-method="#{authenticator.authenticate}"/>
-   
+
    ...
 </components>
 ```
 
-and you need to provide Seam component - `@Name(authenticator)` with implemented `authenticate` method. With Picketlink it is just annotated authenticator class like:
+and you needed to provide a Seam component -- `@Name("authenticator")` with an `authenticate` method.
 
-.Picketlink simple authentication
+With PicketLink it is just an annotated authenticator class like the following:
+
+.PicketLink simple authentication
 ```
 @PicketLink
-public class SimplePicketlinkAuthenticator extends BaseAuthenticator {
+public class SimplePicketLinkAuthenticator extends BaseAuthenticator {
 
     @Inject DefaultLoginCredentials credentials;
 
@@ -41,58 +43,60 @@ public class SimplePicketlinkAuthenticator extends BaseAuthenticator {
 }
 ```
 
-Migration is pretty straightforward so look for more details at http://docs.jboss.org/picketlink/2/latest/reference/html/sect-The_Authentication_Process.html[PicketLink documentation]
+Migration is pretty straightforward so look for more details at http://docs.jboss.org/picketlink/2/latest/reference/html/sect-The_Authentication_Process.html[PicketLink documentation].
 
 === Authorization
 
-Instead of Seam 2 *components.xml* specific configuration you need to paste this interceptor setup in CDI descriptor *beans.xml* placed in WEB-INF or META-INF directory and from now Picketlink will intercept all invocations to your CDI beans and check for authorization rules and policies before processing their methods.
+In Seam 2 the security configuration resided in *components.xml*. To enable annotation-based authorization with PicketLink you need to enable a security interceptor in the *beans.xml* descriptor placed in WEB-INF or META-INF directory. PicketLink will then intercept invocations of secured beans and check for authorization rules and policies before processing their methods.
 
-.Security setup in *beans.xml* 
+.Security setup in *beans.xml*
 ```
 <interceptors>
 	<class>org.apache.deltaspike.security.impl.extension.SecurityInterceptor</class>
 </interceptors>
 ```
 
+PicketLink authorization is based on the https://deltaspike.apache.org/documentation/security.html[DeltaSpike Security API].
+
 === Identity Management
 
-http://docs.jboss.org/picketlink/2/latest/reference/html/chap-Identity_Management_-_Overview.html[Identity Management] is fundamental module of Picketlink which you can easily migrate from Seam 2 IDM model.
+http://docs.jboss.org/picketlink/2/latest/reference/html/chap-Identity_Management_-_Overview.html[Identity Management] is fundamental module of PicketLink which you can easily migrate from Seam 2 IDM model.
 
 
 === Captcha support
 
-Picketlink can use http://www.google.com/recaptcha/intro/index.html[Google's reCaptcha] implementation service, look at https://github.com/jboss-developer/jboss-picketlink-quickstarts/tree/master/picketlink-authentication-recaptcha[Picketlink quickstart demo] for learning. 
+PicketLink can use http://www.google.com/recaptcha/intro/index.html[Google's reCaptcha] implementation service, look at https://github.com/jboss-developer/jboss-picketlink-quickstarts/tree/master/picketlink-authentication-recaptcha[PicketLink quickstart demo] for learning.
 
 === Seam 2 Security annotations
 
-The following table suggest the annotation migration alternatives for Picketlink.
+The following table suggest the annotation migration alternatives for PicketLink.
 
 
 .Annotation alternatives
 [width="80%",frame="topbot",options="header"]
 |===
-|Seam Security | Picketlink |
+|Seam Security | PicketLink |
 |`@Identifier`| `@Identifier` |
 |`@PasswordSalt`| No direct mapping |
 |`@TokenUsername`| No direct mapping |
 |`@TokenValue`| No direct mapping |
 |`@Restrict` | `@Restrict` |
-|`@UserPrincipal`| No direct mapping | Picketlink uses `@IdentityStereotype(USER)` for a class and `@StereotypeProperty` for class field or method
-|`@UserEnabled`| No direct mapping |  Picketlink uses `@IdentityStereotype(USER)` for a class and `@StereotypeProperty` for class field or method
-|`@UserFirstName`| No direct mapping |  Picketlink uses `@IdentityStereotype(USER)` for a class and `@StereotypeProperty(IDENTITY_USER_NAME)` for class field or method
-|`@UserRoles`| No direct mapping |  Picketlink uses `@IdentityStereotype(USER)` for a class and `@StereotypeProperty()` for class field or method
-|`@UserLastName`| No direct mapping  | Picketlink uses `@IdentityStereotype(USER)` for a class and `@StereotypeProperty(IDENTITY_USER_NAME)` for class field or method 
-|`@UserPassword`| No direct mapping  |  Picketlink uses `@IdentityStereotype(USER)` for a class and `@StereotypeProperty` for class field or method
+|`@UserPrincipal`| No direct mapping | PicketLink uses `@IdentityStereotype(USER)` for a class and `@StereotypeProperty` for class field or method
+|`@UserEnabled`| No direct mapping |  PicketLink uses `@IdentityStereotype(USER)` for a class and `@StereotypeProperty` for class field or method
+|`@UserFirstName`| No direct mapping |  PicketLink uses `@IdentityStereotype(USER)` for a class and `@StereotypeProperty(IDENTITY_USER_NAME)` for class field or method
+|`@UserRoles`| No direct mapping |  PicketLink uses `@IdentityStereotype(USER)` for a class and `@StereotypeProperty()` for class field or method
+|`@UserLastName`| No direct mapping  | PicketLink uses `@IdentityStereotype(USER)` for a class and `@StereotypeProperty(IDENTITY_USER_NAME)` for class field or method
+|`@UserPassword`| No direct mapping  |  PicketLink uses `@IdentityStereotype(USER)` for a class and `@StereotypeProperty` for class field or method
 |`@Admin`| `@RolesAllowed("Administrator")` |
 |`@RoleConditional`| No direct mapping |
 |`@RoleCheck`| `@RolesAllowed` |
 |`@RoleGroups`| `@GroupsAllowed` |
-|`@RoleName`| No direct mapping | Picketlink uses `@IdentityStereotype(ROLE)` for a class and `@StereotypeProperty(IDENTITY_ROLE_NAME)` for class field or method 
+|`@RoleName`| No direct mapping | PicketLink uses `@IdentityStereotype(ROLE)` for a class and `@StereotypeProperty(IDENTITY_ROLE_NAME)` for class field or method
 |`@Insert`| `@AllowedOperations({@AllowedOperation(value = "CREATE")})` |
 |`@Update`| `@AllowedOperations({@AllowedOperation(value = "UPDATE")})`  |
 |`@Read`| `@AllowedOperations({@AllowedOperation(value = "READ")})`  |
 |`@Delete`| `@AllowedOperations({@AllowedOperation(value = "DELETE")})`  |
-|`@PermissionCheck` | No direct mapping  | you can use http://deltaspike.apache.org/documentation/security.html#_integrating_third_party_security_frameworks[Apache Deltaspike Security] for creating your own security annotation
+|`@PermissionCheck` | No direct mapping  | you can use http://deltaspike.apache.org/documentation/security.html#_integrating_third_party_security_frameworks[Apache DeltaSpike Security] for creating your own security annotation
 |`@Permission`|  No direct mapping |
 |`@Permissions`|  No direct mapping |
 |`@PermissionTarget`| No direct mapping |

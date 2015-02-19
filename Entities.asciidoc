@@ -15,7 +15,7 @@ Since Seam 2 stores direct references to bean objects in its contexts,
 the approach above works fine for non-intercepted entities (which
 entities usually are).
 
-CDI uses different memory model. Everytime an application code accesses a reference to a
+CDI uses different memory model. Every time an application code accesses a reference to a
 CDI-managed bean stored in a normal context, it actually accesses a
 dynamic client proxy. Since proxy classes are different from the
 original classes of the entity, they cannot be used in the `persist()`

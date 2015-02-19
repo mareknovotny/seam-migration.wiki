@@ -2,7 +2,7 @@
 Interceptors
 ~~~~~~~~~~~~
 
-In the Java EE specification version 6, the concept of interceptors was
+In Java EE 6, the concept of interceptors was
 extracted into a separate specification. As a result, not only EJBs but
 any CDI managed beans can benefit from this facility.
 
@@ -14,6 +14,8 @@ know as an
 http://docs.jboss.org/cdi/spec/1.0/html/interceptors.html[Interceptor
 binding].
 
+In addition to interceptors, CDI defines the concept of a http://docs.jboss.org/cdi/spec/1.0/html/decorators.html[Decorator] -- a concept superficially similar to interceptors, but because decorators directly implement operations with business semantics, they are able to implement business logic and, conversely, unable to implement the cross-cutting concerns for which interceptors are optimized.
+
 Note that:
 
 * It’s not possible to declare relative ordering of interceptors anymore
@@ -21,6 +23,6 @@ Note that:
 interceptor). Interceptors must be globally
 http://docs.jboss.org/cdi/spec/1.0/html/interceptors.html#enabledinterceptors[activated
 and ordered] in the `beans.xml` file.
-* Stateless interceptors - the performance optimization Seam 2 used is
+* Stateless interceptors -- the performance optimization Seam 2 used is
 not supported in CDI. Interceptors always share the life cycle with the
 bean they intercept.
