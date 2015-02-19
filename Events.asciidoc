@@ -7,7 +7,7 @@ communicate with other beans. Unlike method invocation, events allow for
 decoupled architecture with no compile-time dependency.
 
 In Seam 2, the type of an event is represented by a string value.
-Observer methods may observer one or more event types. An observer
+Observer methods may observe one or more event types. An observer
 method is notified when an event of a matching type is fired. An event
 can carry additional objects which are passed as method parameters to
 the observer method. Synchronous delivery, as well as other types such
@@ -108,17 +108,17 @@ public void observe(
 
 ------------------------------------------
 Events.instance()
-  .raiseTransactionCompletionEvent(“foo”);
+  .raiseAsynchronousEvent(“foo”);
 ------------------------------------------
 
 a|No direct alternative. Can be implemented using EJB  +
 `@Asynchronous` annotated methods.
 
 -----------------------------------------------
-@Stateless +
-public clazz FooObserver \{ +
+@Stateless
+public class FooObserver {
  @Asynchronous
- public void observe(`Observes Foo foo) \{ } +
+ public void observe(@Observes Foo foo) { }
 }
 -----------------------------------------------
 
@@ -129,4 +129,4 @@ Events.instance()
   .raiseTimedEvent(“foo”, new Schedule(1000l));
 -----------------------------------------------
 
-|No direct alternative. Can be implemented using EJB `@TimerService`.
+|No direct alternative. Scheduling can be implemented using EJB `TimerService` or with the help of DeltaSpike's https://deltaspike.apache.org/documentation/scheduler.html[Scheduler module].

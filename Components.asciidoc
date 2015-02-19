@@ -1,6 +1,6 @@
 == Model differences
 
-Seam 2 uses as a basic building block a https://docs.jboss.org/seam/2.3.1.Final/reference/html/concepts.html#d0e3682[Component]. While Java EE 6 and CDI defines a http://docs.jboss.org/cdi/spec/1.1/cdi-spec.html#managed_beans[Managed Bean] as basic building block.
+Seam 2 uses as a basic building block a http://docs.jboss.org/seam/latest/reference/html/concepts.html#d0e3682[Component]. While Java EE 6 and CDI defines a http://docs.jboss.org/cdi/spec/1.0/html/implementation.html#managedbeans[Managed Bean] as basic building block.
 
 While both Seam 2 and CDI supports definition of metadata with help of annotations, Seam 2 XML configuration was left uncovered in CDI specification.
 
@@ -45,7 +45,7 @@ a|roles -> `@Roles` +
 
 === Asynchronicity
 
-Seam 2 supports asynchronous method invocation via Dispatcher available components. There are 4 implementations like TimerService or Quartz Scheduler implementation. 
+Seam 2 supports asynchronous method invocation via Dispatcher available components. Several implementations are available, like TimerService or Quartz Scheduler.
 
 In contrast CDI does not specify asynchronous method invocation and you need to rely on EJB `@Asynchronous` observer methods
 

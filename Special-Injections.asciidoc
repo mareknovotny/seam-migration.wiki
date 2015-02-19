@@ -23,9 +23,9 @@ now has `<f:viewParam />` which can be used instead.
 [[loggerseam-2]]
 === Logger
 
-Seam 2 provides a http://docs.jboss.org/seam/2.2.2.Final/reference/en-US/html/concepts.html#d0e4254[built-in logger implementation]. It is a thin wrapper that delegates to an available logging framework (*log4j* or *JDK logging*). Besides, it provides extra features such as EL expression evaluation.
+Seam 2 provides a http://docs.jboss.org/seam/latest/reference/html/concepts.html#d0e4185[built-in logger implementation]. It is a thin wrapper that delegates to an available logging framework (*log4j* or *JDK logging*). Besides, it provides extra features such as EL expression evaluation.
 
-Java EE 6 does not have anything the correlates.
+Java EE 6 does not have anything that correlates to this.
 
 === DataModel - (`@DataModel`, `@DataModelSelection`,`@DataModelSelectionIndex`)
 
@@ -39,7 +39,7 @@ the selected row of the data table on postback].
 Seam 2 makes this task easier by wrapping data collections within
 appropriate `@DataModel` subclass automatically. In addition, once a data
 model row is selected, the selected item (or selected row number) can be
-http://docs.jboss.org/seam/2.2.2.Final/reference/en-US/html/annotations.html#d0e26513[injected
+http://docs.jboss.org/seam/latest/reference/html/annotations.html#d0e26382[injected
 by Seam].
 
 In Java EE 6, the Expression Language Specification evolved and allows

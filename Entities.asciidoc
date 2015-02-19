@@ -29,5 +29,5 @@ useful to entities is storing them in a context. CDI supports this in
 form of a *Producer field* or *method*. The common approach is to use a
 stateful manager object for instantiating and holding the reference to a
 scoped entity. See the
-https://github.com/seam2/jboss-seam/blob/Seam_2_3/examples/booking/booking-ejb/src/main/java/org/jboss/seam/example/booking/RegisterAction.java[Registrar]
+https://github.com/seam2/jboss-seam/blob/Seam_2_3/examples/booking/booking-ejb/src/main/java/org/jboss/seam/example/booking/RegisterAction.java[RegisterAction]
 component of the Seam 2 booking application as an example.

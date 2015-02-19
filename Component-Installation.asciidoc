@@ -17,8 +17,8 @@ all the functionality represented by the
 |===
 |Concept |Seam 2 | CDI
 
-|explicit prevention from installation | `@Install(false)` | No annotation, however, an extension can observe the `@ProcessAnnotatedType` event and call the `veto()` method.
+|explicit prevention from installation | `@Install(false)` | DeltaSpike's `@Exclude` annotation. Also, an extension can observe the `ProcessAnnotatedType` event and call the `veto()` method.
 
 |installation dependencies | `@Install(dependencies = "foo")` | No match
 
-|bean selection based component ordering (precedence) | `@Install(precedence = MOCK)` | `@Alternative` or `@Specializes`
+|bean specialization | `@Install(precedence = MOCK)` | `@Alternative` or `@Specializes`

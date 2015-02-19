@@ -8,7 +8,7 @@ application or session scoped component. A
 after the context is started up, instead of instantiating the component
 lazily when first needed by a client.
 
-There are two possible alternatives in Java EE 6:
+There are several alternatives in Java EE 6:
 
 * EJB
 http://download.oracle.com/javaee/6/tutorial/doc/gipjg.html#gipim[Singleton]
@@ -22,3 +22,5 @@ candidates for performing database imports, etc.
 * Observing
 http://docs.jboss.org/cdi/spec/1.1/cdi-spec.html#builtin_contexts[CDI's 1.1+ built-in events] which notify the component when the application starts or when
 the request or session context is activated due to a servlet request.
+
+* Observing initialization of the `ServletContext` using the DeltaSpike Servlet module: `@Observes @Initialized ServletContext`

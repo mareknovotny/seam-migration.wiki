@@ -48,21 +48,16 @@ Corresponding scopes:
 
 | Session | Session
 
-|Stateless | No direct corresponding scope. The stateless scope is using
+|Stateless | _No exact match._ The stateless scope is used
 primarily for Stateless Session Beans (EJB) in Seam 2. A Stateless
 session bean can be bound to the `@Dependent` context in a CDI
 application.
 
-|No direct match |Dependent - new instance for each injection point.
+|_No exact match_ |Dependent -- new instance for each injection point.
 
-|Page |No direct match.
+|Page | _No exact match._
 
-|Conversation |No direct corresponding scope. For long conversations,
-the corresponding scope is Conversation. For temporary conversations,
-the closest corresponding scope is Flash (but not the same). But there
-is no scope which would be automatically converted when
-stopping/starting a long-running conversation.
-
-|No direct match |Conversation - covers only long-running conversations,
-where the boundaries are explicitly set by the programmer.
-
+|Conversation| _No exact match._ There are several alternatives which help to maintain conversational state: +
+ *CDI Conversation scope* -- keeps conversational state between many requests, needs to be programmatically started and stopped. +
+ *JSF Flash scope* -- keeps state between two requests and possibly different views. +
+ *DeltaSpike Grouped Conversation scope* -- keeps state per-window, is started automatically when a grouped-conversation-scoped bean is accessed, maintains separate conversations for each bean or groups of beans.
