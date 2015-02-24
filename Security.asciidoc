@@ -69,7 +69,7 @@ PicketLink can use http://www.google.com/recaptcha/intro/index.html[Google's reC
 
 === Seam 2 Security annotations
 
-The following table suggest the annotation migration alternatives for PicketLink.
+The following table suggests the annotation migration alternatives for PicketLink.
 
 
 .Annotation alternatives
