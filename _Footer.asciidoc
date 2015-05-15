@@ -1,0 +1,1 @@
+© Copyright 2015, Red Hat Middleware, LLC. All rights reserved. JBoss and Seam are registered trademarks and servicemarks of http://www.redhat.com/[Red Hat, Inc.] http://www.redhat.com/legal/privacy_statement.html[Privacy Policy]
